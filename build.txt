@@ -1,3 +1,3 @@
 # What to build: the version, and the commit of the game's code to build it from (changing this file starts a build).
-version=1.96.0
-commit=b656b054ee5eef938ed94828d547d6f724b96ce5
+version=1.97.0
+commit=85932f1e1b3e5a5e360a9d65d87c8d639e8bc55a
