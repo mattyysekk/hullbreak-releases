@@ -1,0 +1,37 @@
+# Paradoxiie by hand: post the pictures in a folder of this repo (media/<something>) to the Discord dev-log channel,
+# with a line of text above them. Actions tab > "Post pictures on Discord" > Run workflow.
+name: Post pictures on Discord
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'Folder of pictures in this repo, under media/ (up to 10, posted in name order)'
+        required: true
+      message:
+        description: 'Text above the pictures'
+        required: false
+        default: ''
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Post them
+        shell: bash
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          FOLDER: ${{ github.event.inputs.folder }}
+          MESSAGE: ${{ github.event.inputs.message }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "::error::Add the DISCORD_WEBHOOK secret first (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          node .github/paradoxiie/images.mjs "$FOLDER"
